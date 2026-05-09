@@ -1,0 +1,113 @@
+/* ── CYBER THREAT DASHBOARD ── Global Styles ── */
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600;800&display=swap');
+
+:root {
+  --bg-deep:       #020b14;
+  --bg-panel:      #060f1a;
+  --bg-card:       #0a1628;
+  --bg-hover:      #0e1f3a;
+  --border:        #0d3a5c;
+  --border-glow:   #0a9ad4;
+  --accent-cyan:   #00d4ff;
+  --accent-green:  #00ff88;
+  --accent-red:    #ff3b5c;
+  --accent-orange: #ff8c00;
+  --accent-yellow: #ffd600;
+  --text-primary:  #e0f4ff;
+  --text-secondary:#6b9ab8;
+  --text-dim:      #3a5f7a;
+  --font-mono:     'Share Tech Mono', monospace;
+  --font-display:  'Exo 2', sans-serif;
+  --font-body:     'Rajdhani', sans-serif;
+  --glow-cyan:     0 0 20px rgba(0,212,255,0.35);
+  --glow-green:    0 0 20px rgba(0,255,136,0.35);
+  --glow-red:      0 0 20px rgba(255,59,92,0.35);
+  --transition:    all 0.2s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(0,100,180,0.12) 0%, transparent 70%),
+    linear-gradient(180deg, rgba(0,20,40,0.5) 0%, transparent 100%);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scanline overlay effect */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.04) 2px,
+    rgba(0,0,0,0.04) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+a { color: var(--accent-cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+button {
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+input, select, textarea {
+  font-family: var(--font-mono);
+  outline: none;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-panel); }
+::-webkit-scrollbar-thumb { background: var(--border-glow); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-cyan); }
+
+/* Utility */
+.mono { font-family: var(--font-mono); }
+.text-cyan { color: var(--accent-cyan); }
+.text-green { color: var(--accent-green); }
+.text-red { color: var(--accent-red); }
+.text-orange { color: var(--accent-orange); }
+.text-yellow { color: var(--accent-yellow); }
+.text-dim { color: var(--text-secondary); }
+
+/* Glow text animation */
+@keyframes pulse-glow {
+  0%, 100% { text-shadow: 0 0 8px currentColor; }
+  50%       { text-shadow: 0 0 22px currentColor, 0 0 40px currentColor; }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  92%       { opacity: 1; }
+  93%       { opacity: 0.7; }
+  94%       { opacity: 1; }
+  96%       { opacity: 0.85; }
+  97%       { opacity: 1; }
+}
+
+@keyframes scanIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.anim-scan { animation: scanIn 0.4s ease both; }
